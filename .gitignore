@@ -1,0 +1,13 @@
+# API keys
+.env
+
+# Downloaded market data
+stock_data/
+*.csv
+!results/**/*.csv
+
+# Jupyter and Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
