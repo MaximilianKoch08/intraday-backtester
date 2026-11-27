@@ -1,9 +1,13 @@
-pandas
-numpy
-matplotlib
-requests
+# v2 (backtester/)
+pandas>=2.1
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+requests>=2.31
+pytest>=8
+
+# v1 notebooks only
 pytz
 yfinance
-scipy
 scikit-learn
 jupyter

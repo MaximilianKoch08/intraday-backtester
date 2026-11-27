@@ -1,0 +1,279 @@
+{
+  "data": {
+    "tickers": [
+      "AAPL",
+      "AMD",
+      "GOOGL",
+      "JNJ",
+      "JPM",
+      "META",
+      "MSFT",
+      "NVDA",
+      "TSLA",
+      "WMT",
+      "XOM"
+    ],
+    "first_day": "2021-03-10",
+    "last_day": "2026-03-10",
+    "days": 1255,
+    "bars": 356212,
+    "bad_prints_removed": 0,
+    "market": "equal-weighted average of the other 10 stocks in the same slot"
+  },
+  "settings": {
+    "data": "stock_data",
+    "out": "results/v2",
+    "tickers": null,
+    "benchmark": "SPY",
+    "cost_bps": 2.0,
+    "cost_grid": [
+      0.0,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "train_months": 24,
+    "test_months": 6,
+    "top_k": 5,
+    "min_trades": 100,
+    "n_boot": 2000,
+    "n_boot_window": 1000,
+    "seed": 0
+  },
+  "scan_before_costs": {
+    "candidates": 572,
+    "raw_p_below_5pct": 63,
+    "expected_by_chance": 28.6,
+    "t_above_sqrt_2lnN": 2,
+    "t_above_bonferroni": 0,
+    "fdr_10pct_discoveries": 2,
+    "bootstrap_p_below_5pct": 0,
+    "sqrt_2lnN": 3.563,
+    "bonferroni_t": 3.753,
+    "bootstrap_max_t_95pct": 3.745
+  },
+  "scan_at_base_cost": {
+    "candidates": 572,
+    "raw_p_below_5pct": 0,
+    "expected_by_chance": 28.6,
+    "t_above_sqrt_2lnN": 0,
+    "t_above_bonferroni": 0,
+    "fdr_10pct_discoveries": 0,
+    "bootstrap_p_below_5pct": 0,
+    "sqrt_2lnN": 3.563,
+    "bonferroni_t": 3.753,
+    "bootstrap_max_t_95pct": 3.745
+  },
+  "deflated_sharpe_best": {
+    "before_costs": {
+      "sharpe_per_trade": 0.10409796671216542,
+      "expected_max_sharpe_under_noise": 0.10968652080305964,
+      "skew": 0.2512352820222415,
+      "kurtosis": 6.648455560653188,
+      "n_trades": 1242,
+      "n_trials": 572,
+      "deflated_sharpe": 0.421542277904212,
+      "candidate": "TSLA 15:45 long"
+    },
+    "at_base_cost": {
+      "sharpe_per_trade": 0.036161302815521996,
+      "expected_max_sharpe_under_noise": 0.24936856586925749,
+      "skew": 0.639765109438944,
+      "kurtosis": 11.307221941147505,
+      "n_trades": 1250,
+      "n_trials": 572,
+      "deflated_sharpe": 1.3642686629383008e-14,
+      "candidate": "XOM 09:30 long"
+    }
+  },
+  "flagged_before_costs": [
+    {
+      "candidate": "AAPL 09:45 long",
+      "mean_bps": 4.01,
+      "t": 3.62,
+      "p_bootstrap": 0.077
+    },
+    {
+      "candidate": "TSLA 15:45 long",
+      "mean_bps": 5.27,
+      "t": 3.67,
+      "p_bootstrap": 0.066
+    }
+  ],
+  "top_k_share_opening_bar": 0.6333333333333333,
+  "lag1_autocorrelation": {
+    "median": 0.008021227086983041,
+    "share_abs_above_0.1": 0.013986013986013986
+  },
+  "windows": [
+    "Mar 2023 - Sep 2023",
+    "Sep 2023 - Mar 2024",
+    "Mar 2024 - Sep 2024",
+    "Sep 2024 - Mar 2025",
+    "Mar 2025 - Sep 2025",
+    "Sep 2025 - Mar 2026"
+  ],
+  "past_vs_future_correlation": 0.11213741380583776,
+  "past_vs_future_top_decile": {
+    "past_bps": 3.906021097578481,
+    "next_bps": 0.7438317129162691
+  },
+  "walkforward": [
+    {
+      "rule": "top_k",
+      "cost_bps": 0.0,
+      "slots_chosen": 30,
+      "trades": 3743,
+      "total_return": 0.22250160317507994,
+      "ann_return": 0.06983255894616103,
+      "ann_vol": 0.051900070828993713,
+      "sharpe": 1.3267184188686985,
+      "t_stat": 2.2888067195160806,
+      "max_drawdown": -0.05524708289802205,
+      "days": 750
+    },
+    {
+      "rule": "max_t",
+      "cost_bps": 0.0,
+      "slots_chosen": 5,
+      "trades": 617,
+      "total_return": 0.026139149984361287,
+      "ann_return": 0.00870762209333198,
+      "ann_vol": 0.06429767659195516,
+      "sharpe": 0.1668836955725506,
+      "t_stat": 0.2879017268259782,
+      "max_drawdown": -0.12364949417035342,
+      "days": 750
+    },
+    {
+      "rule": "bootstrap",
+      "cost_bps": 0.0,
+      "slots_chosen": 2,
+      "trades": 248,
+      "total_return": 0.016609045088956886,
+      "ann_return": 0.0055501467684031525,
+      "ann_vol": 0.05394964246073176,
+      "sharpe": 0.12944961195051008,
+      "t_stat": 0.22332179719319858,
+      "max_drawdown": -0.10288698296217946,
+      "days": 750
+    },
+    {
+      "rule": "top_k",
+      "cost_bps": 1.0,
+      "slots_chosen": 30,
+      "trades": 3743,
+      "total_return": 0.05253698338963031,
+      "ann_return": 0.017353197877485016,
+      "ann_vol": 0.051901291442691386,
+      "sharpe": 0.35742578640648265,
+      "t_stat": 0.6166180630499257,
+      "max_drawdown": -0.07378179439949895,
+      "days": 750
+    },
+    {
+      "rule": "max_t",
+      "cost_bps": 1.0,
+      "slots_chosen": 0,
+      "trades": 0,
+      "total_return": 0.0,
+      "ann_return": 0.0,
+      "ann_vol": 0.0,
+      "sharpe": NaN,
+      "t_stat": NaN,
+      "max_drawdown": 0.0,
+      "days": 750
+    },
+    {
+      "rule": "bootstrap",
+      "cost_bps": 1.0,
+      "slots_chosen": 0,
+      "trades": 0,
+      "total_return": 0.0,
+      "ann_return": 0.0,
+      "ann_vol": 0.0,
+      "sharpe": NaN,
+      "t_stat": NaN,
+      "max_drawdown": 0.0,
+      "days": 750
+    },
+    {
+      "rule": "top_k",
+      "cost_bps": 2.0,
+      "slots_chosen": 30,
+      "trades": 3743,
+      "total_return": -0.09382451869176933,
+      "ann_return": -0.03256156971219415,
+      "ann_vol": 0.05190260469536431,
+      "sharpe": -0.6118201634959605,
+      "t_stat": -1.0554900583494262,
+      "max_drawdown": -0.1287562607847027,
+      "days": 750
+    },
+    {
+      "rule": "max_t",
+      "cost_bps": 2.0,
+      "slots_chosen": 0,
+      "trades": 0,
+      "total_return": 0.0,
+      "ann_return": 0.0,
+      "ann_vol": 0.0,
+      "sharpe": NaN,
+      "t_stat": NaN,
+      "max_drawdown": 0.0,
+      "days": 750
+    },
+    {
+      "rule": "bootstrap",
+      "cost_bps": 2.0,
+      "slots_chosen": 0,
+      "trades": 0,
+      "total_return": 0.0,
+      "ann_return": 0.0,
+      "ann_vol": 0.0,
+      "sharpe": NaN,
+      "t_stat": NaN,
+      "max_drawdown": 0.0,
+      "days": 750
+    },
+    {
+      "rule": "top_k",
+      "cost_bps": 5.0,
+      "slots_chosen": 8,
+      "trades": 1003,
+      "total_return": -0.2968449725351284,
+      "ann_return": -0.11159874172798079,
+      "ann_vol": 0.0849258690362607,
+      "sharpe": -1.3506138989162402,
+      "t_stat": -2.3300303390279833,
+      "max_drawdown": -0.3787398500612553,
+      "days": 750
+    },
+    {
+      "rule": "max_t",
+      "cost_bps": 5.0,
+      "slots_chosen": 0,
+      "trades": 0,
+      "total_return": 0.0,
+      "ann_return": 0.0,
+      "ann_vol": 0.0,
+      "sharpe": NaN,
+      "t_stat": NaN,
+      "max_drawdown": 0.0,
+      "days": 750
+    },
+    {
+      "rule": "bootstrap",
+      "cost_bps": 5.0,
+      "slots_chosen": 0,
+      "trades": 0,
+      "total_return": 0.0,
+      "ann_return": 0.0,
+      "ann_vol": 0.0,
+      "sharpe": NaN,
+      "t_stat": NaN,
+      "max_drawdown": 0.0,
+      "days": 750
+    }
+  ]
+}
